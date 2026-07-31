@@ -54,6 +54,23 @@ config.keys = {
   { key = "DownArrow", mods = "LEADER", action = wezterm.action.AdjustPaneSize({ "Down", 5 }) },
 }
 
+config.keys = {
+	-- Ctrl+Shift+R 重命名当前标签
+	{
+		key = "r",
+		mods = "CTRL|SHIFT",
+		action = wezterm.action.PromptInputLine({
+			description = "输入新标签名称",
+			action = wezterm.action_callback(function(window, pane, name)
+				if name then
+					window:active_tab():set_title(name)
+				end
+			end),
+		}),
+	},
+}
+
+
 -- 5) Wallpaper if present at ~/Pictures/wallpaper.png
 local wallpaper = wezterm.home_dir .. "/Pictures/wallpaper.png"
 local f = io.open(wallpaper, "rb")
